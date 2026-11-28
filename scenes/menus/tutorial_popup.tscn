@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" uid="uid://b88ix3n0mrb24" path="res://scripts/menus/tutoriais/tutorial_popup.gd" id="1_tuto"]
+
+[node name="TutorialPopup" type="CanvasLayer"]
+process_mode = 3
+layer = 50
+script = ExtResource("1_tuto")

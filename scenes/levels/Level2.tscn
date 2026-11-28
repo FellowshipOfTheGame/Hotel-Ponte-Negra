@@ -1,4 +1,4 @@
-[gd_scene load_steps=436 format=4 uid="uid://dvul64kql4yv0"]
+[gd_scene load_steps=437 format=4 uid="uid://dvul64kql4yv0"]
 
 [ext_resource type="PackedScene" uid="uid://bklcwe1h4le5l" path="res://scenes/levels/cenaBase.tscn" id="1_uw6xe"]
 [ext_resource type="Script" uid="uid://blyxkr0cygetn" path="res://scripts/objects/wall.gd" id="2_a3cud"]
@@ -27,6 +27,7 @@
 [ext_resource type="Script" uid="uid://pvwpjrbjnmx1" path="res://scripts/objects/end_point/end_point.gd" id="19_nkm7c"]
 [ext_resource type="Texture2D" uid="uid://cseyuem6asy6" path="res://scenes/levels/teste corredor_Cama_Bake.png" id="20_d2rr3"]
 [ext_resource type="PackedScene" uid="uid://cd83n5sdks3b0" path="res://scenes/characters/enemies/enemy.tscn" id="21_4p5gg"]
+[ext_resource type="PackedScene" path="res://scenes/menus/tutorial_popup.tscn" id="24_rjd1d"]
 
 [sub_resource type="Gradient" id="Gradient_h5dly"]
 colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1)
@@ -6167,6 +6168,13 @@ shape = SubResource("ConcavePolygonShape3D_ltygw")
 transform = Transform3D(0.032559708, 0, 0, 0, 1.0012287, 0, 0, 0, 0.567992, 0, 0, -0.5879078)
 mesh = SubResource("ArrayMesh_l8s4w")
 skeleton = NodePath("")
+
+[node name="TutorialPopup" parent="Cena/Portas/Porta_002" index="2" instance=ExtResource("24_rjd1d")]
+id_tutorial = "Level2"
+titulo = "Monstro no caminho"
+texto_intro = "Tem um monstro na porta, mas parece que ele não enxerga..."
+texto_camera = "Como será que podemos distraí-lo?"
+controles = {}
 
 [node name="PortaEmperrada" type="StaticBody3D" parent="Cena/Portas" index="2"]
 transform = Transform3D(-3.8814205e-09, 0, 0.56799203, 0, 1.0012287, 0, -0.03255971, 0, -6.7709934e-08, 1.4077246, 2, -3.2556653)

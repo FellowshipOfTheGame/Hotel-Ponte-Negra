@@ -1,4 +1,4 @@
-[gd_scene load_steps=254 format=4 uid="uid://cqeosrk4npfhi"]
+[gd_scene load_steps=255 format=4 uid="uid://cqeosrk4npfhi"]
 
 [ext_resource type="PackedScene" uid="uid://bklcwe1h4le5l" path="res://scenes/levels/cenaBase.tscn" id="1_1pwbc"]
 [ext_resource type="Texture2D" uid="uid://b2gje0rm50uo7" path="res://scenes/levels/teste corredor_Madeira_Bake.png" id="2_7d7pp"]
@@ -15,6 +15,7 @@
 [ext_resource type="Texture2D" uid="uid://dfccj8a3q7ev0" path="res://scenes/levels/teste corredor_Parede_Padroes_Bake2.png" id="8_njy47"]
 [ext_resource type="ArrayMesh" uid="uid://vmxbw5f8aaf4" path="res://assets/models/parede.tres" id="9_njy47"]
 [ext_resource type="ArrayMesh" uid="uid://baeb3fve6tahn" path="res://assets/models/parede_porta.tres" id="10_njy47"]
+[ext_resource type="PackedScene" path="res://scenes/menus/tutorial_popup.tscn" id="16_p5s5a"]
 
 [sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_t2wor"]
 data = PackedVector3Array(-2, 0, 2, 2, 0, -2, 2, 0, 2, -2, 0, 2, -2, 0, -2, 2, 0, -2)
@@ -5376,3 +5377,6 @@ volume_db = -6.0
 
 [node name="Spawnpoint" type="Node3D" parent="." index="8"]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -2.027343, 0.69191504, 17.96649)
+
+[node name="TutorialPopup" parent="." index="9" instance=ExtResource("16_p5s5a")]
+id_tutorial = "Level1"
