@@ -44,7 +44,7 @@ fill_to = Vector2(0.5607477, 0.3317757)
 
 [sub_resource type="Gradient" id="Gradient_kaxpi"]
 offsets = PackedFloat32Array(0, 0.62, 0.7)
-colors = PackedColorArray(0.3137255, 0, 0.023529412, 0.4509804, 0.87058824, 0.13333334, 0.17254902, 0.043137256, 0.87058824, 0.13333334, 0.17254902, 0)
+colors = PackedColorArray(0.3137255, 0, 0.023529412, 0.4509804, 0.17517939, 0.0058373394, 0.010584103, 0.043137256, 0, 0, 0, 0.06666667)
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_8xcsd"]
 gradient = SubResource("Gradient_kaxpi")
@@ -67,7 +67,7 @@ layer = 0
 [node name="TextureRect" type="TextureRect" parent="."]
 anchors_preset = 9
 anchor_bottom = 1.0
-offset_right = 897.0
+offset_right = 949.0
 grow_vertical = 2
 texture = SubResource("GradientTexture2D_kaxpi")
 
