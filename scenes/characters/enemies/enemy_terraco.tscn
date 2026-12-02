@@ -10,7 +10,6 @@ lose_interest_time = 2.0
 hearing_base = 1.0
 
 [node name="EnemyIdle" parent="StateMachine" index="1"]
-rondar = true
 hearing_base = 1.0
 
 [node name="EnemyInvestigate" parent="StateMachine" index="2"]

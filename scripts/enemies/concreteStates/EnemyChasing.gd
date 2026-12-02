@@ -4,6 +4,9 @@ class_name EnemyChasing
 @export var speed: float = 6.0
 @export var lose_interest_time: float = 3.0 
 @export var attack_range: float = 1.8 
+## Se ligado, nunca perde o interesse (usado na perseguição final do Level 3).
+## Desligado por padrão: os levels 1 e 2 continuam com o comportamento original.
+@export var nunca_desistir: bool = false
 
 var time_without_stimulus: float = 0.0
 
@@ -32,7 +35,7 @@ func Physics_Update(delta: float):
 	else:
 		time_without_stimulus += delta
 
-	if time_without_stimulus >= lose_interest_time:
+	if not nunca_desistir and time_without_stimulus >= lose_interest_time:
 		print("Perdeu o rastro! Caminho ficou muito longo.")
 		if memory:
 			memory.last_noise_pos = player.global_position 
