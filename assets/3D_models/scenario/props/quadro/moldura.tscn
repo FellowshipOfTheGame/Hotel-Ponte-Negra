@@ -1,0 +1,5 @@
+[gd_scene load_steps=2 format=3 uid="uid://bhyr40s1s50s1"]
+
+[ext_resource type="PackedScene" uid="uid://coavq25xiiiye" path="res://assets/3D_models/scenario/props/quadro/moldura.glb" id="1_6q731"]
+
+[node name="moldura" instance=ExtResource("1_6q731")]
