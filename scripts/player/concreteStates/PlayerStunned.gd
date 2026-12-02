@@ -3,7 +3,7 @@ class_name PlayerStunned
 
 @export_category("Stunned")
 @export var velocity : float = 1.0
-@export var stun_duration : float = 3.0
+@export var stun_duration : float = 2.0
 @export var stun_effect: ColorRect
 
 func Enter():
@@ -25,13 +25,13 @@ func Enter():
 func Physics_Update(_delta: float):
 	move(velocity, _delta)
 
-func move(velocity: float, delta: float) -> void:
+func move(speed: float, delta: float) -> void:
 	var direction : Vector3 = input_direction()
 
 	if direction != Vector3.ZERO:
-		player.velocity.x = direction.x * velocity
-		player.velocity.z = direction.z * velocity
-		player.rotation.y = lerp_angle(player.rotation.y, atan2(-direction.x, -direction.z), velocity / 20)
+		player.velocity.x = direction.x * speed
+		player.velocity.z = direction.z * speed
+		player.rotation.y = lerp_angle(player.rotation.y, atan2(-direction.x, -direction.z), speed / 20)
 
 		if player.is_on_floor():
 			step_timer -= delta
@@ -41,8 +41,8 @@ func move(velocity: float, delta: float) -> void:
 				step_timer = step_delay
 	else:
 		step_timer = 0.0
-		player.velocity.x = move_toward(player.velocity.x, 0, velocity)
-		player.velocity.z = move_toward(player.velocity.z, 0, velocity)
+		player.velocity.x = move_toward(player.velocity.x, 0, speed)
+		player.velocity.z = move_toward(player.velocity.z, 0, speed)
 
 #func Exit():
 	#print("Saiu do stun")

@@ -1,0 +1,20 @@
+[gd_scene load_steps=2 format=3 uid="uid://dfnynaels0pfj"]
+
+[ext_resource type="PackedScene" uid="uid://cd83n5sdks3b0" path="res://scenes/characters/enemies/enemy.tscn" id="1_base"]
+
+[node name="Enemy" instance=ExtResource("1_base")]
+
+[node name="EnemyChasing" parent="StateMachine" index="0"]
+speed = 2.2
+lose_interest_time = 2.0
+hearing_base = 1.0
+
+[node name="EnemyIdle" parent="StateMachine" index="1"]
+rondar = true
+hearing_base = 1.0
+
+[node name="EnemyInvestigate" parent="StateMachine" index="2"]
+max_speed_mult = 1.2
+velocidade_base = 2.0
+hearing_base = 1.0
+proximity_radius = 5.0

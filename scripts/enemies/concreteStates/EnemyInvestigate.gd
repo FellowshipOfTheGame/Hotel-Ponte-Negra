@@ -6,6 +6,7 @@ var timer: float
 var current_speed_mult: float = 1.0
 @export var max_speed_mult: float = 1.4
 @export var score_weight: float = 0.15 
+@export var velocidade_base: float = 2.0
 
 func Enter():
 	super.Enter() 
@@ -54,7 +55,7 @@ func investigation_routine(delta: float):
 			memory.clear_noise_memory()
 			Transitioned.emit(self, "enemyidle")
 	else:
-		move_to_position(memory.last_noise_pos, 2.0, current_speed_mult, delta)
+		move_to_position(memory.last_noise_pos, velocidade_base, current_speed_mult, delta)
 		
 func Exit():
 	stop_hearing()

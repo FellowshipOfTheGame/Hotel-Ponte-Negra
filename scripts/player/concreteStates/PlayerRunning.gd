@@ -15,14 +15,12 @@ func Physics_Update(_delta: float):
 	crouched = Input.is_action_pressed("agachar")
 
 	if tired || !running:
-		print(tired)
 		Transitioned.emit(self, "playerCrouched" if crouched else "playerWalking")
 		return
 
 	move(velocity, _delta)
 
 func Exit():
-	print("Exited Running!")
 	player.is_running = false
 	cold_down_run = cold_down_run_max
 

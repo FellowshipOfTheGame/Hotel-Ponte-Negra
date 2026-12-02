@@ -60,4 +60,4 @@ func Physics_Update(delta: float):
 			var target_rotation := atan2(look_dir.x, look_dir.z)
 			enemy.rotation.y = lerp_angle(enemy.rotation.y, target_rotation, delta * 12.0)
 
-	enemy.move_and_slide()
+	# O move_and_slide() é feito pelo enemy.gd (uma vez por frame)

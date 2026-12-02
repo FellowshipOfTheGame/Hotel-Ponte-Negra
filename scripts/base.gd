@@ -27,7 +27,7 @@ func _input(event: InputEvent) -> void:
 		Input.mouse_mode=Input.MOUSE_MODE_VISIBLE
 		get_viewport().set_input_as_handled()
 
-func _on_player_stamina_changed(stamina_current: float, status_tired: bool) -> void:
+func _on_player_stamina_changed(stamina_current: float, _status_tired: bool) -> void:
 	if stamina:
 		stamina.value = stamina_current
 		# Caso sua barra mude de cor ao ficar cansado:

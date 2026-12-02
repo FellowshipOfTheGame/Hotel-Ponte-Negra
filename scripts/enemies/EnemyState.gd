@@ -55,7 +55,7 @@ func is_player_in_proximity() -> bool:
 		
 	return true
 
-func move_to_position(target_position: Vector3, base_speed: float, speed_mult: float, delta: float):
+func move_to_position(_target_position: Vector3, base_speed: float, speed_mult: float, delta: float):
 	if not enemy or not nav_agent:
 		return
 		
@@ -65,7 +65,6 @@ func move_to_position(target_position: Vector3, base_speed: float, speed_mult: f
 	
 	if direction.length() < 0.01:
 		enemy.velocity = Vector3.ZERO 
-		enemy.move_and_slide()
 		return
 
 	direction = direction.normalized()
@@ -74,8 +73,7 @@ func move_to_position(target_position: Vector3, base_speed: float, speed_mult: f
 	
 	var target_rotation := atan2(direction.x, direction.z)
 	enemy.rotation.y = lerp_angle(enemy.rotation.y, target_rotation, delta * rotation_speed)
-	
-	enemy.move_and_slide()
+	# O move_and_slide() é feito pelo enemy.gd (uma vez por frame)
 
 func start_hearing():
 	if not EventBus.noise.is_connected(process_noise):
@@ -85,7 +83,7 @@ func stop_hearing():
 	if EventBus.noise.is_connected(process_noise):
 		EventBus.noise.disconnect(process_noise)
 	
-func process_noise(noise_pos: Vector3, base_intensity: float, source: String):
+func process_noise(noise_pos: Vector3, base_intensity: float, _source: String):
 	if raycast == null:
 		return
 		
