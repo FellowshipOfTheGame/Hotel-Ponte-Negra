@@ -16,8 +16,8 @@ class_name Player
 @export var anim_blend_time : float = 0.2
 
 @export_category("Movimento")
-@export var snap_direcao_graus: float = 90.0
-@export var travar_direcao_ao_andar: bool = true
+## Alinha a direção do movimento em múltiplos desse ângulo (0 = desligado, segue a câmera livremente)
+@export var snap_direcao_graus: float = 0.0
 
 @onready var interaction_shapecast: ShapeCast3D = $"InteractionShapecast"
 @onready var footstep_audio: AudioStreamPlayer3D = $FootstepPlayer
@@ -58,7 +58,7 @@ func _physics_process(delta: float) -> void:
 	process_stamina(delta)
 	update_animations()
 	_update_interaction_focus()
-
+	
 	if is_inside_tree():
 		move_and_slide()
 
@@ -77,8 +77,6 @@ func process_stamina(delta: float) -> void:
 			if stamina_atual >= stamina_max:
 				stamina_atual = stamina_max
 				is_tired = false
-
-	#print("Stamina Atual: " + str(stamina_atual) + " Is tired: " + str(is_tired))
 	
 	if stamina_atual != stamina_anterior:
 		player_stamina_changed.emit(stamina_atual, is_tired)

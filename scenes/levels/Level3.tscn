@@ -1371,6 +1371,7 @@ stream = SubResource("AudioStreamRandomizer_20mws")
 volume_db = -20.0
 
 [node name="NavigationRegion3D" parent="." index="4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0029582977, -0.029628754, -0.03673458)
 navigation_mesh = SubResource("NavigationMesh_3825t")
 
 [node name="DirectionalLight3D" parent="." index="5"]
