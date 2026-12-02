@@ -2,23 +2,20 @@ extends PlayerState
 
 class_name PlayerIdle
 
-@export var deceleration: float = 5
+@export var deceleration: float = 60.0 # m/s²
 
 func Enter():
 	init()
 
 func Physics_Update(_delta: float):
-
 	var direction : Vector3 = input_direction()
 
 	if direction != Vector3.ZERO:
 		Transitioned.emit(self, "playerwalking")
 		return
 
-	#print("Stamina:",stamina,"; ColdDown:",cold_down_run)
-
-	player.velocity.x = move_toward(player.velocity.x, 0, deceleration)
-	player.velocity.z = move_toward(player.velocity.z, 0, deceleration)
+	player.velocity.x = move_toward(player.velocity.x, 0, deceleration * _delta)
+	player.velocity.z = move_toward(player.velocity.z, 0, deceleration * _delta)
 
 
 func Update(delta : float):

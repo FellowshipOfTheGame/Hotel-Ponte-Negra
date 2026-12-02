@@ -23,7 +23,6 @@
 [ext_resource type="AnimationLibrary" uid="uid://cg4w6n5scts0b" path="res://assets/3D_models/player/Crouched Walking.fbx" id="16_u6wme"]
 [ext_resource type="Script" uid="uid://cbjx32cui1t8n" path="res://scripts/player/playerInventory.gd" id="17_4kqyw"]
 [ext_resource type="Script" uid="uid://bmk1kfp7kjf4" path="res://scripts/effects/stunEffect.gd" id="18_svuau"]
-[ext_resource type="Script" uid="uid://u0cwlsbsshd8" path="res://scripts/player/moveTankPlayer.gd" id="23_3hnlq"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_686vu"]
 height = 2.0345001
@@ -77,6 +76,10 @@ stream_1/stream = ExtResource("13_i1nod")
 stream_2/stream = ExtResource("14_4kqyw")
 stream_3/stream = ExtResource("15_svuau")
 
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_3hnlq"]
+height = 0.5
+radius = 0.2
+
 [node name="Player" type="CharacterBody3D"]
 collision_layer = 2
 collision_mask = 9
@@ -120,9 +123,11 @@ initial_state = NodePath("PlayerIdle")
 
 [node name="PlayerWalking" type="Node" parent="State Machine"]
 script = ExtResource("5_mk55u")
+velocity = 3.5
 
 [node name="PlayerRunning" type="Node" parent="State Machine"]
 script = ExtResource("6_xuses")
+velocity = 6.5
 noise_intensity = 10.0
 
 [node name="PlayerIdle" type="Node" parent="State Machine"]
@@ -172,8 +177,14 @@ script = ExtResource("17_4kqyw")
 [node name="Protagonista" parent="." instance=ExtResource("3_svuau")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
 
-[node name="moveTank" type="Node" parent="."]
-script = ExtResource("23_3hnlq")
+[node name="Hurtbox" type="Area3D" parent="."]
+collision_layer = 32
+collision_mask = 0
+monitoring = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Hurtbox"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
+shape = SubResource("CylinderShape3D_3hnlq")
 
 [connection signal="body_entered" from="Alarm/AlarmArea" to="Alarm" method="_on_alarm_area_body_entered"]
 [connection signal="body_exited" from="Alarm/AlarmArea" to="Alarm" method="_on_alarm_area_body_exited"]

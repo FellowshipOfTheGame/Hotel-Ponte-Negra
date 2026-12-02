@@ -17,7 +17,7 @@ class_name Vine
 var _dried := false
 
 func _ready() -> void:
-	body_entered.connect(_on_body_entered)
+	area_entered.connect(_on_area_entered)
 	EventBus.puzzle_solved.connect(_on_puzzle_solved)
 
 func _on_puzzle_solved(solved_group: String) -> void:
@@ -46,6 +46,11 @@ func _dry_leaves() -> void:
 	if free_after_dry:
 		var target := get_parent() if get_parent() else self
 		tween.tween_callback(target.queue_free)
+
+func _on_area_entered(area: Area3D) -> void:
+	var body := area.get_parent() as Node3D
+	if body:
+		_on_body_entered(body)
 
 func _on_body_entered(body: Node3D) -> void:
 	if body is not Player:

@@ -7,6 +7,8 @@ const cold_down_run_max : float = 0 #Por enquanto está sem cold-dowwn
 static var stamina : float = stamina_max
 static var tired : bool
 static var cold_down_run : float
+static var _yaw_movimento: float = 0.0
+static var _input_travado: Vector2 = Vector2.ZERO
 
 var player : CharacterBody3D
 var fig : Node3D
@@ -28,15 +30,24 @@ func input_direction() -> Vector3:
 		"movimento_frente", "movimento_tras"
 	)
 	if input == Vector2.ZERO:
+		_input_travado = Vector2.ZERO
 		return Vector3.ZERO
 
-	var direction := Vector3(input.x, 0, input.y)
+	var travar: bool = player != null and player.travar_direcao_ao_andar
+	var mudou_direcao: bool = _input_travado == Vector2.ZERO \
+		or absf(input.angle_to(_input_travado)) > deg_to_rad(15.0)
 
-	var camera := get_viewport().get_camera_3d()
-	if camera:
-		direction = direction.rotated(Vector3.UP, camera.global_rotation.y)
+	if not travar or mudou_direcao:
+		_input_travado = input
+		var camera := get_viewport().get_camera_3d()
+		if camera:
+			var yaw := camera.global_rotation.y
+			var snap: float = player.snap_direcao_graus if player else 0.0
+			if snap > 0.0:
+				yaw = snappedf(yaw, deg_to_rad(snap))
+			_yaw_movimento = yaw
 
-	return direction
+	return Vector3(input.x, 0, input.y).rotated(Vector3.UP, _yaw_movimento)
 
 func dec_stamina(dec : float)->void:
 	stamina = max(0, stamina - dec)

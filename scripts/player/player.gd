@@ -15,7 +15,10 @@ class_name Player
 @export var anim_die : String = "Death/mixamo_com"
 @export var anim_blend_time : float = 0.2
 
-@onready var tank_movement: MoveTankPlayer = get_node_or_null("MoveTankPlayer")
+@export_category("Movimento")
+@export var snap_direcao_graus: float = 90.0
+@export var travar_direcao_ao_andar: bool = true
+
 @onready var interaction_shapecast: ShapeCast3D = $"InteractionShapecast"
 @onready var footstep_audio: AudioStreamPlayer3D = $FootstepPlayer
 @onready var inventory: PlayerInventory = $Inventory
@@ -52,15 +55,10 @@ func _physics_process(delta: float) -> void:
 		return
 
 	apply_gravity(delta)
-	
-	if tank_movement:
-		var can_run: bool = stamina_atual > 0 and not is_tired
-		is_running = tank_movement.process_movement(self, delta, can_run)
-	
 	process_stamina(delta)
 	update_animations()
 	_update_interaction_focus()
-	
+
 	if is_inside_tree():
 		move_and_slide()
 
