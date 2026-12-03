@@ -132,7 +132,7 @@ libraries = {
 
 [node name="FootstepPlayer" type="AudioStreamPlayer3D" parent="."]
 stream = SubResource("AudioStreamRandomizer_djydg")
-volume_db = -12.0
+volume_db = -20.0
 
 [node name="Inventory" type="Node" parent="."]
 script = ExtResource("17_4kqyw")

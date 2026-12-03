@@ -2287,10 +2287,17 @@ cell_size = 0.1
 [node name="Node3D" instance=ExtResource("1_uw6xe")]
 
 [node name="Forca" type="TextureProgressBar" parent="CanvasLayer" index="2"]
-offset_left = 854.0
-offset_top = 594.0
-offset_right = 1111.0
-offset_bottom = 613.0
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.58100003
+anchor_right = 0.5
+anchor_bottom = 0.58100003
+offset_left = -128.5
+offset_top = -8.9800415
+offset_right = 128.5
+offset_bottom = 10.0199585
+grow_horizontal = 2
+grow_vertical = 2
 step = 0.01
 value = 50.0
 nine_patch_stretch = true
@@ -6185,8 +6192,7 @@ skeleton = NodePath("")
 
 [node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="Cena/Portas/PortaEmperrada" index="2"]
 stream = ExtResource("18_uh3oe")
-volume_db = -10.0
-max_polyphony = 3
+volume_db = -25.0
 
 [node name="PortaFinal" type="StaticBody3D" parent="Cena/Portas" index="3"]
 transform = Transform3D(-3.8814205e-09, 0, 0.56799203, 0, 1.0012287, 0, -0.03255971, 0, -6.7709934e-08, -10.751044, 2, -35)

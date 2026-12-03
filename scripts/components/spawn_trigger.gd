@@ -15,7 +15,8 @@ func on_player_item_changed(item_id: String, new_amount: int) -> void:
 	await get_tree().create_timer(0.5).timeout
 	if windowBreaking:
 		windowBreaking.play()
-	spawn_enemy() 
+	spawn_enemy()
+	EventBus.chase_started.emit()
 	if windowBreaking:
 		await windowBreaking.finished 
 	queue_free()

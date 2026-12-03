@@ -1,8 +1,4 @@
 extends Node3D
-## Controla o monstro do Level 3:
-## - spawna depois de X toques na vinha (antes disso, só toca os sons de aviso);
-## - quando as vinhas secam (puzzle resolvido), começa a perseguição final:
-##   se o monstro já existe, entra em chasing; se não, spawna já em chasing.
 
 @export var enemy_scene: PackedScene
 @export var spawn_point: Node3D
@@ -13,7 +9,6 @@ extends Node3D
 @export var velocidade_final: float = 4.5
 
 @export_group("Sons")
-## Um som por toque antes do spawn: [0] = 1º toque, [1] = 2º toque... (vazio = sem som)
 @export var sons_aviso: Array[AudioStream] = []
 @export var som_spawn: AudioStream
 @export var som_perseguicao_final: AudioStream
@@ -42,7 +37,6 @@ func _on_vine_touched(posicao: Vector3) -> void:
 
 	_tocar(som_spawn)
 	_spawn()
-	# O monstro chega "de fora", guiado pelo barulho do último toque
 	await get_tree().physics_frame
 	_mandar_investigar(posicao)
 
@@ -54,7 +48,6 @@ func _on_puzzle_solved(group: String) -> void:
 	_tocar(som_perseguicao_final)
 	if not is_instance_valid(_enemy):
 		_spawn()
-	# Espera um frame de física para o NavigationAgent do monstro estar pronto
 	await get_tree().physics_frame
 	_iniciar_perseguicao_final()
 
@@ -84,6 +77,7 @@ func _iniciar_perseguicao_final() -> void:
 		chasing.speed = velocidade_final
 		chasing.nunca_desistir = true
 	_trocar_estado("enemychasing")
+	EventBus.chase_started.emit()
 
 func _trocar_estado(nome: String) -> void:
 	var sm: StateMachine = _enemy.get_node_or_null("StateMachine")
