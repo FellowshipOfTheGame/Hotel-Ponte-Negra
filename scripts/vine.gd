@@ -65,7 +65,6 @@ func _on_body_entered(body: Node3D) -> void:
 	if current is PlayerState:
 		_spawn_smoke(body.global_position)
 		current.stun()
-		EventBus.vine_touched.emit(body.global_position)
 
 func _spawn_smoke(pos: Vector3) -> void:
 	if smoke_scene == null:

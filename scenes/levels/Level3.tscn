@@ -1,4 +1,4 @@
-[gd_scene load_steps=98 format=4 uid="uid://c0xbwfbl0uisx"]
+[gd_scene load_steps=99 format=4 uid="uid://c0xbwfbl0uisx"]
 
 [ext_resource type="PackedScene" uid="uid://bklcwe1h4le5l" path="res://scenes/levels/cenaBase.tscn" id="1_twaqj"]
 [ext_resource type="Script" uid="uid://dwcrljo3wi10r" path="res://scripts/objects/door/door.gd" id="2_63eb4"]
@@ -27,8 +27,9 @@
 [ext_resource type="AudioStream" uid="uid://ca0xuwh33hhfe" path="res://assets/audio/player/step/concrete/step2.ogg" id="24_l0o4u"]
 [ext_resource type="AudioStream" uid="uid://c2ow65cgwet7y" path="res://assets/audio/player/step/concrete/step3.ogg" id="25_f30i7"]
 [ext_resource type="AudioStream" uid="uid://imkbaumo5iwo" path="res://assets/audio/player/step/concrete/step4.ogg" id="26_cqetg"]
+[ext_resource type="AudioStream" uid="uid://byj4nc4vlhykv" path="res://assets/audio/sound_effects/crawling.mp3" id="30_f30i7"]
 [ext_resource type="PackedScene" uid="uid://dfnynaels0pfj" path="res://scenes/characters/enemies/enemy_terraco.tscn" id="40_enemyt"]
-[ext_resource type="Script" path="res://scripts/components/monster_director.gd" id="41_mdir"]
+[ext_resource type="Script" uid="uid://dlfexrr8kc3ym" path="res://scripts/components/monster_director.gd" id="41_mdir"]
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_h66bl"]
 _surfaces = [{
@@ -1370,7 +1371,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.025046706, 0.32217768, 8.9
 
 [node name="FootstepPlayer" parent="Player" index="7"]
 stream = SubResource("AudioStreamRandomizer_20mws")
-volume_db = -20.0
 
 [node name="NavigationRegion3D" parent="." index="4"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0029582977, -0.029628754, -0.03673458)
@@ -1380,12 +1380,13 @@ navigation_mesh = SubResource("NavigationMesh_3825t")
 light_color = Color(0.9128102, 0.99823964, 1, 1)
 light_energy = 0.2
 
-[node name="MonsterDirector" type="Node3D" parent="." node_paths=PackedStringArray("spawn_point")]
+[node name="MonsterDirector" type="Node3D" parent="." index="7" node_paths=PackedStringArray("spawn_point")]
 script = ExtResource("41_mdir")
 enemy_scene = ExtResource("40_enemyt")
 spawn_point = NodePath("SpawnPoint")
+som_perseguicao_final = ExtResource("30_f30i7")
 
-[node name="SpawnPoint" type="Marker3D" parent="MonsterDirector"]
+[node name="SpawnPoint" type="Marker3D" parent="MonsterDirector" index="0"]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 8.499403)
 
 [editable path="Player"]
